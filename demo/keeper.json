@@ -1,0 +1,30 @@
+{
+  "start": "greeting",
+  "nodes": {
+    "greeting": {
+      "speaker": "Keeper Rowan",
+      "text": "Fog is coming in. I need two tins of oil from the supply crate to get the harbor lantern working.",
+      "options": [
+        {"text": "I'll bring the oil.", "requires_not_flag": "job_accepted", "sets_flag": "job_accepted", "gives_clue": "oil_location", "next": "directions"},
+        {"text": "I found both tins.", "requires_flag": "lantern_oil_done", "requires_not_flag": "lantern_complete", "sets_flag": "oil_delivered", "next": "handoff"},
+        {"text": "I'll light the lantern.", "requires_flag": "lantern_complete", "requires_not_flag": "lantern_lit", "sets_flag": "lantern_lit", "next": "lit"},
+        {"text": "See you later.", "next": null}
+      ]
+    },
+    "directions": {
+      "speaker": "Keeper Rowan",
+      "text": "The tins are stacked by the harbor wall. Bring them back here when you have both.",
+      "options": [{"text": "Check the supply crate", "next": null}]
+    },
+    "handoff": {
+      "speaker": "Keeper Rowan",
+      "text": "That'll do it. Here's your harbor badge. Come talk to me again when you're ready to light the lantern.",
+      "options": [{"text": "Close", "next": null}]
+    },
+    "lit": {
+      "speaker": "Keeper Rowan",
+      "text": "There it goes. The fishing boats can see their way home now.",
+      "options": [{"text": "Close", "next": null}]
+    }
+  }
+}

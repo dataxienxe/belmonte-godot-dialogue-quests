@@ -1,0 +1,22 @@
+[
+  {
+    "quest_id": "lantern",
+    "title": "Oil for the Lantern",
+    "objectives": [
+      {"objective_id": "directions", "text": "Learn where to find the oil", "requires_clues": ["oil_location"]},
+      {"objective_id": "oil", "text": "Gather two tins of oil", "target_item": "oil", "target_count": 2},
+      {"objective_id": "delivery", "text": "Bring the oil to Rowan", "flag": "oil_delivered"}
+    ],
+    "rewards": {
+      "items": [{"item_id": "harbor_badge", "quantity": 1}]
+    },
+    "next_quest_unlocks": ["beacon"]
+  },
+  {
+    "quest_id": "beacon",
+    "title": "Light the Beacon",
+    "objectives": [
+      {"objective_id": "light", "text": "Light the lantern with Rowan", "flag": "lantern_lit"}
+    ]
+  }
+]
